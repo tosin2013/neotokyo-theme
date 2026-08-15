@@ -1,0 +1,20 @@
+# Generated artefacts — produced by the gen_*.py scripts at install time.
+# Kept out of the repo so the palette stays the single source of truth and
+# nobody edits a generated file by mistake.
+gtk3.css
+gtk4.css
+panel.css
+base3.css
+base4.css
+xfwm4/
+misc/
+rice/polybar-config.ini.bak
+
+# Local state
+.baseline
+.baseline-rice
+.baseline-*.css
+.baseline-terminalrc
+backups/
+__pycache__/
+*.pyc
