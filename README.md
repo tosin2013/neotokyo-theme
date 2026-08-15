@@ -41,6 +41,7 @@ that runs before anything is installed.
 | **Rofi** | Matching launcher theme |
 | **Plank** | Transparent dock, amber running-indicators |
 | **picom** | Blur, rounded corners, shadows |
+| **vim / bash** | vim-airline statusline + powerline bash prompt |
 | **Wallpaper** | Procedural generator (pycairo) + AI prompt guide |
 
 ### The GTK approach, and why it isn't the obvious one
@@ -106,10 +107,12 @@ gen_xfwm4.py         window decoration PNGs + themerc
 gen_wallpaper.py     procedural wallpaper (pycairo)
 gen_rice.py          polybar / picom / rofi configs
 gen_misc.py          terminal scheme + theme metadata
+gen_shell.py         vim-airline theme, .vimrc, bash prompt
 check_css.py         validates CSS through GTK's real parser
 rice/                polybar, picom, rofi, install/uninstall
 plugins/             xfce4-panel plugin helpers (pre-polybar setup)
 plank/               transparent dock theme
+shell/               vimrc, airline theme, bash prompt
 wallpapers/          wallpaper + AI prompt guide
 ```
 
@@ -129,6 +132,14 @@ Theming fails *silently* in several places, so the generators gate on it:
 - **Font resolution** — naming a font that isn't installed doesn't error;
   fontconfig substitutes silently. `gen_rice.py` resolves families at generation
   time and picks the best one actually present.
+
+### Powerline glyphs
+
+No Nerd Font download is needed. Upstream **JetBrains Mono ships the powerline
+separators** (`U+E0B0`–`U+E0B3`) natively, so `fonts-jetbrains-mono` is enough
+for both the bar and the vim statusline. It lacks only the Nerd Font *extras*
+(devicons, file-type glyphs). Set your terminal font to JetBrains Mono or the
+separators render as boxes.
 
 ## Privacy mode
 
