@@ -4,7 +4,11 @@ A warm-dark XFCE desktop theme. Near-black layered surfaces, one muted burnt-amb
 accent, and nothing else chromatic — designed so a loud wallpaper can sit behind
 quiet chrome without the desktop turning into noise.
 
-![Neotokyo wallpaper](wallpapers/neotokyo-rooftop.jpeg)
+![Neotokyo desktop](screenshots/desktop.png)
+
+*Floating polybar, transparent left dock, workspace island, and vim with the
+matching airline statusline — all driven by the same palette file. Captured
+with [privacy mode](#privacy-mode) on.*
 
 Everything is **generated from a single palette file** (`_palette.py`). The GTK
 stylesheets, the window-manager decorations, the terminal colours, the bar, the
