@@ -6,6 +6,7 @@ _palette.py so the bar, the launcher and the window chrome cannot drift
 apart.
 """
 
+import os
 import pathlib
 from string import Template
 
@@ -13,6 +14,15 @@ from _palette import UI, WALLPAPER
 
 HERE = pathlib.Path(__file__).parent
 OUT = HERE / "rice"
+
+# Privacy mode. Masks everything in the bar that identifies you or what you
+# are working on:
+#   * network module -> wifi icon only, no SSID
+#   * window title   -> static label, not the focused document/page
+# Enable for screenshots you intend to publish:
+#     NEOTOKYO_PRIVACY=1 python3 gen_rice.py
+# Off by default, so day-to-day the bar stays informative.
+PRIVACY = os.environ.get("NEOTOKYO_PRIVACY", "0") == "1"
 
 SCREEN_W = 1920
 BAR_H = 32
@@ -104,6 +114,8 @@ T = {
     "island_x":  ISLAND_X,
     "island_y":  str(ISLAND_Y),
     "bar_radius": str(BAR_RADIUS),
+    "essid":     "" if PRIVACY else "%essid%",
+    "wintitle":  "Neotokyo" if PRIVACY else "%title:0:60:…%",
     "font0":     pick_font("JetBrains Mono", "Ubuntu Sans Mono",
                            "DejaVu Sans Mono") + ":style=Medium:size=10;2",
     "font1":     "FontAwesome:size=11;2",
@@ -184,7 +196,7 @@ modules-center = workspaces
 [module/xwindow]
 type = internal/xwindow
 ; truncate hard — an untruncated title shoves the right-hand modules around
-label = %title:0:60:…%
+label = $wintitle
 label-foreground = $${colors.dim}
 label-empty = ""
 
@@ -307,7 +319,7 @@ interface = $${env:NET_IFACE:}
 interface-type = $${env:NET_TYPE:wireless}
 interval = 5
 format-connected = <ramp-signal> <label-connected>
-label-connected = %essid%
+label-connected = $essid
 label-connected-foreground = $${colors.fg}
 format-disconnected = <label-disconnected>
 label-disconnected = " $i_wifi0 off"

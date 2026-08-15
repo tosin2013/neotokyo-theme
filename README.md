@@ -130,6 +130,20 @@ Theming fails *silently* in several places, so the generators gate on it:
   fontconfig substitutes silently. `gen_rice.py` resolves families at generation
   time and picks the best one actually present.
 
+## Privacy mode
+
+The bar shows your **SSID** and the **title of whatever window is focused** —
+both end up in any screenshot you publish. Rebuild with privacy mode to mask
+them:
+
+```bash
+NEOTOKYO_PRIVACY=1 python3 gen_rice.py   # SSID -> icon only, title -> "Neotokyo"
+./rice/launch.sh
+```
+
+Off by default, so the bar stays informative day to day. Re-run without the
+variable to restore.
+
 ## Wallpaper
 
 Two options ship here:
